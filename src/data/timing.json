@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "totalFrames": 1800,
+  "scenes": [
+    { "id": "Scene01", "audioFile": "audio/vo_01.wav", "startFrame": 0, "durationFrames": 180, "voOffsetFrames": 4, "voDurationSec": 5.5, "vo": "Expensive creams won't fix a tired system. Clean skin, strong hair, and a fit body are built from the inside." },
+    { "id": "Scene02", "audioFile": "audio/vo_02.wav", "startFrame": 180, "durationFrames": 240, "voOffsetFrames": 4, "voDurationSec": 7.4, "vo": "When you run on sugar spikes, low water, and sitting all day, your skin breaks out, hair thins, and energy crashes." },
+    { "id": "Scene03", "audioFile": "audio/vo_03.wav", "startFrame": 420, "durationFrames": 450, "voOffsetFrames": 4, "voDurationSec": 14.4, "vo": "Start with Pillar One: Fuel. Feed your hair keratin with daily protein, steady your glucose with millets and fiber for clear skin, add healthy fats and zinc for scalp strength, and flush your cells with three liters of water." },
+    { "id": "Scene04", "audioFile": "audio/vo_04.wav", "startFrame": 870, "durationFrames": 360, "voOffsetFrames": 4, "voDurationSec": 11.4, "vo": "Pillar Two: Flow. Lift weights three times a week, walk thirty minutes every single day to boost circulation, and rinse your face right after you sweat." },
+    { "id": "Scene05", "audioFile": "audio/vo_05.wav", "startFrame": 1230, "durationFrames": 330, "voOffsetFrames": 4, "voDurationSec": 10.4, "vo": "Pillar Three: Repair. Seven to eight hours of deep sleep is when your body rebuilds collagen, balances hormones, and locks in daily consistency." },
+    { "id": "Scene06", "audioFile": "audio/vo_06.wav", "startFrame": 1560, "durationFrames": 240, "voOffsetFrames": 4, "voDurationSec": 7.4, "vo": "Fuel, flow, and repair — one connected system. Your turn to rebuild. Save this blueprint and start today." }
+  ]
+}

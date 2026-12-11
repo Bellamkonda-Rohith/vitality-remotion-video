@@ -12,13 +12,12 @@ const SUMMARY = [
 
 export const Scene06: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
   const isVertical = height > width;
+  const lightAt = Math.floor(durationInFrames * 0.55);
 
-  // 0..120 = Dark-Mode 3D Point-Cloud Sphere + Floating Glass Cards
-  // 120..210 = Flash-cut back to Crisp Off-White #F8FAFC with Vitality Orb
-  const isLightFinale = frame >= 120;
-  const finaleSpr = spring({ frame: Math.max(0, frame - 120), fps, config: SPRING_CONFIGS.snappy });
+  const isLightFinale = frame >= lightAt;
+  const finaleSpr = spring({ frame: Math.max(0, frame - lightAt), fps, config: SPRING_CONFIGS.snappy });
 
   // Deterministic 3D point-cloud sphere dots
   const points = Array.from({ length: 110 }, (_, i) => {

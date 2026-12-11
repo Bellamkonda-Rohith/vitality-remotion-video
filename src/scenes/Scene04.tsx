@@ -15,12 +15,13 @@ const TRACKER_ROWS = [
 
 export const Scene04: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
   const isVertical = height > width;
+  const trackerAt = Math.floor(durationInFrames * 0.42);
 
-  // 0..210 = Figma Wheel | 210..480 = Minimalist Timeline Tracker UI
-  const trackerMode = spring({ frame: Math.max(0, frame - 210), fps, config: SPRING_CONFIGS.snappy });
-  const activeIdx = Math.min(WHEEL_WORDS.length - 1, Math.floor(interpolate(frame, [0, 195], [0, WHEEL_WORDS.length - 0.01])));
+  // Part A = Figma Wheel | Part B = Minimalist Timeline Tracker UI
+  const trackerMode = spring({ frame: Math.max(0, frame - trackerAt), fps, config: SPRING_CONFIGS.snappy });
+  const activeIdx = Math.min(WHEEL_WORDS.length - 1, Math.floor(interpolate(frame, [0, trackerAt - 10], [0, WHEEL_WORDS.length - 0.01])));
 
   return (
     <div style={{ position: "absolute", inset: 0, background: COLORS.lightCanvas, overflow: "hidden" }}>
@@ -119,7 +120,7 @@ export const Scene04: React.FC = () => {
         {/* 3 Animated Timeline Rows */}
         <div style={{ width: "100%", maxWidth: 1200, display: "flex", flexDirection: "column", gap: 22 }}>
           {TRACKER_ROWS.map((row, idx) => {
-            const rowSpr = spring({ frame: Math.max(0, frame - (240 + idx * 45)), fps, config: SPRING_CONFIGS.snappy });
+            const rowSpr = spring({ frame: Math.max(0, frame - (trackerAt + 25 + idx * 38)), fps, config: SPRING_CONFIGS.snappy });
             const keyframeX = interpolate(rowSpr, [0, 1], [0, 100]);
             return (
               <div

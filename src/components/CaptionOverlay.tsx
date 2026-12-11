@@ -3,6 +3,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS } from "../styles/tokens";
 import { FONT_SANS } from "../styles/fonts";
 import captionsData from "../data/captions.json";
+import timing from "../data/timing.json";
 
 interface WordTiming {
   word: string;
@@ -21,7 +22,11 @@ export const CaptionOverlay: React.FC = () => {
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
   const isVertical = height > width;
-  const isDarkMode = frame >= 1260 && frame < 1710;
+  const s5 = timing.scenes[4];
+  const s6 = timing.scenes[5];
+  const darkStart = s5 ? s5.startFrame : 1260;
+  const darkEnd = s6 ? s6.startFrame + Math.floor(s6.durationFrames * 0.55) : 1710;
+  const isDarkMode = frame >= darkStart && frame < darkEnd;
 
   const active = (captionsData as CaptionPhrase[]).find(
     (p) => t >= p.startSec && t <= p.endSec

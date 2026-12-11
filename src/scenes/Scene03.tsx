@@ -19,12 +19,13 @@ const PLATES = [
 
 export const Scene03: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
   const isVertical = height > width;
+  const wipeAt = Math.floor(durationInFrames * 0.42);
 
-  // 0..180 = Dotted Arc Dial | 180..480 = Navy Wipe Bar & Horizontal Strip
-  const wipeProgress = spring({ frame: Math.max(0, frame - 180), fps, config: SPRING_CONFIGS.snappy });
-  const arcRotation = interpolate(frame, [0, 175], [-18, 18], { extrapolateRight: "clamp" });
+  // Part A = Dotted Arc Dial | Part B = Navy Wipe Bar & Horizontal Strip
+  const wipeProgress = spring({ frame: Math.max(0, frame - wipeAt), fps, config: SPRING_CONFIGS.snappy });
+  const arcRotation = interpolate(frame, [0, wipeAt], [-18, 18], { extrapolateRight: "clamp" });
 
   return (
     <div
@@ -159,7 +160,7 @@ export const Scene03: React.FC = () => {
           }}
         >
           {PLATES.map((p, idx) => {
-            const cardSpr = spring({ frame: Math.max(0, frame - (205 + idx * 24)), fps, config: SPRING_CONFIGS.snappy });
+            const cardSpr = spring({ frame: Math.max(0, frame - (wipeAt + 20 + idx * 24)), fps, config: SPRING_CONFIGS.snappy });
             return (
               <div
                 key={p.tag}
