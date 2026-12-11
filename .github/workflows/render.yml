@@ -1,0 +1,64 @@
+name: Render Vitality Remotion 60s
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare CC0 human/mechanical foley WAVs & Mixkit music bed
+        run: |
+          mkdir -p public/sfx public/music out
+          ffmpeg -y -i public/sfx-raw/click.ogg public/sfx/soft_mouse_click.wav
+          ffmpeg -y -i public/sfx-raw/pop.ogg public/sfx/crisp_ui_pop.wav
+          ffmpeg -y -i public/sfx-raw/whoosh.ogg public/sfx/paper_whoosh.wav
+          ffmpeg -y -i public/sfx-raw/tick.ogg public/sfx/water_drop.wav
+          ffmpeg -y -i public/sfx-raw/impact.ogg public/sfx/deep_sub_swell.wav
+          curl -fsSL "https://assets.mixkit.co/music/1168/1168.mp3" -o public/music/bed.mp3 || \
+          curl -fsSL "https://assets.mixkit.co/music/130/130.mp3" -o public/music/bed.mp3
+
+      - name: Generate Gemini TTS voiceover & sync captions
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node scripts/generate_voice.mjs
+          node scripts/sync_captions.mjs
+
+      - name: Generate 4x3 Squint-Test contact sheet
+        run: node scripts/squint_test.mjs VitalityReels
+
+      - name: Render 9:16 Reels MP4 (1080x1920) & normalize to -14 LUFS
+        run: |
+          npx remotion render src/index.ts VitalityReels out/vitality-9x16-raw.mp4 --concurrency=2
+          ffmpeg -y -i out/vitality-9x16-raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -c:a aac -b:a 320k -movflags +faststart out/vitality-9x16.mp4
+
+      - name: Upload Squint Test & Final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitality-remotion-output
+          path: |
+            out/squint_test_board.png
+            out/vitality-9x16.mp4
+          retention-days: 1

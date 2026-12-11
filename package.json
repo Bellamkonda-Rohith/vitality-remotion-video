@@ -1,0 +1,28 @@
+{
+  "name": "vitality-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "remotion bundle",
+    "studio": "remotion studio",
+    "voice": "node scripts/generate_voice.mjs",
+    "captions": "node scripts/sync_captions.mjs",
+    "squint": "node scripts/squint_test.mjs",
+    "render:reels": "remotion render src/index.ts VitalityReels out/vitality-9x16.mp4",
+    "render:yt": "remotion render src/index.ts VitalityYouTube out/vitality-16x9.mp4"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "@remotion/cli": "^4.0.250",
+    "@remotion/google-fonts": "^4.0.250",
+    "@remotion/media": "^4.0.250",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.250"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

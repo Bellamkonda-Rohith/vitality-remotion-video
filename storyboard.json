@@ -1,0 +1,69 @@
+{
+  "fps": 30,
+  "totalFrames": 1800,
+  "durationSeconds": 60,
+  "topic": "How to Be Healthy: Daily Eating Habits & Exercises for a Fit Body, Clean Skin, and Perfect Hair",
+  "motif": "Vitality Orb — glossy faceted royal-blue & white 3D sphere",
+  "scenes": [
+    {
+      "id": "Scene01",
+      "title": "High-Velocity Hook",
+      "startFrame": 0,
+      "durationFrames": 90,
+      "startSec": 0,
+      "endSec": 3,
+      "theme": "light",
+      "vo": "Expensive creams won't fix a tired system. Clean skin, strong hair, and a fit body are built from the inside."
+    },
+    {
+      "id": "Scene02",
+      "title": "The Problem",
+      "startFrame": 90,
+      "durationFrames": 210,
+      "startSec": 3,
+      "endSec": 10,
+      "theme": "light-alert",
+      "vo": "When you run on sugar spikes, low water, and sitting all day, your skin breaks out, hair thins, and energy crashes."
+    },
+    {
+      "id": "Scene03",
+      "title": "Pillar 1: Eating Habits / Fuel",
+      "startFrame": 300,
+      "durationFrames": 480,
+      "startSec": 10,
+      "endSec": 26,
+      "theme": "light-navy",
+      "vo": "Start with Pillar One: Fuel. Feed your hair keratin with daily protein, steady your glucose with millets and fiber for clear skin, add healthy fats and zinc for scalp strength, and flush your cells with three liters of water."
+    },
+    {
+      "id": "Scene04",
+      "title": "Pillar 2: Exercise / Flow",
+      "startFrame": 780,
+      "durationFrames": 480,
+      "startSec": 26,
+      "endSec": 42,
+      "theme": "light-figma",
+      "vo": "Pillar Two: Flow. Lift weights three times a week, walk thirty minutes every single day to boost circulation, and rinse your face right after you sweat."
+    },
+    {
+      "id": "Scene05",
+      "title": "Pillar 3: Repair & Consistency",
+      "startFrame": 1260,
+      "durationFrames": 330,
+      "startSec": 42,
+      "endSec": 53,
+      "theme": "dark",
+      "vo": "Pillar Three: Repair. Seven to eight hours of deep sleep is when your body rebuilds collagen, balances hormones, and locks in daily consistency."
+    },
+    {
+      "id": "Scene06",
+      "title": "Payoff & Closing",
+      "startFrame": 1590,
+      "durationFrames": 210,
+      "startSec": 53,
+      "endSec": 60,
+      "theme": "dark-to-light",
+      "vo": "Fuel, flow, and repair — one connected system. Your turn to rebuild. Save this blueprint and start today."
+    }
+  ]
+}
